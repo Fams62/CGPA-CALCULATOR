@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgeNova GradeTrack</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span class="brand"><i aria-hidden="true">E</i><a class="en" href="https://website-two-vert-26.vercel.app/" target="_blank" rel="noopener noreferrer">EdgeNova Solutions</a></span><button type="button" id="theme">Light / Dark</button></div>
+<header class="hero">
+  <div class="intro">
+    <p class="kicker">Official app of <a class="en" href="https://website-two-vert-26.vercel.app/" target="_blank" rel="noopener noreferrer">EdgeNova Solutions</a></p>
+    <h1>EdgeNova GradeTrack</h1>
+    <p>SGPA and CGPA for USTED and UEW students, across 8 semesters.</p>
+    <div class="unis" role="group" aria-label="University">
+      <button type="button" data-uni="usted">USTED</button>
+      <button type="button" data-uni="uew">UEW</button>
+    </div>
+  </div>
+  <div class="ring" id="ring"><div><small>CGPA</small><strong id="cgpa">0.00</strong><span id="class">No courses yet</span></div></div>
+</header>
+
+<section class="stats">
+  <div><small>This semester SGPA</small><b id="sgpa">0.00</b></div>
+  <div><small>Total credit hours</small><b id="credits">0</b></div>
+  <div><small>Total grade points</small><b id="points">0.0</b></div>
+  <div><small>Semesters filled</small><b id="filled">0 / 8</b></div>
+</section>
+
+<nav class="tabs" id="tabs" aria-label="Semesters"></nav>
+
+<div class="main">
+<section class="panel">
+  <div class="phead"><h2 id="semTitle"></h2><span id="count"></span></div>
+  <div class="row head"><span>Course name</span><span>Credit hours</span><span>Grade</span><span></span></div>
+  <div id="rows"></div>
+  <div class="actions">
+    <button type="button" id="add" class="primary">+ Add course</button>
+    <button type="button" id="prev">← Previous</button>
+    <button type="button" id="next" class="primary">Next semester →</button>
+    <button type="button" id="clear" class="danger">Clear semester</button>
+  </div>
+</section>
+
+<aside class="side">
+<section class="panel">
+  <h2>Progress by semester</h2>
+  <div class="chart" id="chart" aria-label="SGPA for each semester"></div>
+  <details><summary>Show details</summary><div class="scroll"><table><thead><tr><th>Sem</th><th>Credits</th><th>Points</th><th>SGPA</th><th>CGPA</th></tr></thead><tbody id="summary"></tbody></table></div></details>
+</section>
+
+<section class="panel guide">
+  <h2>Grading scale</h2><div class="chips" id="scale"></div>
+  <details><summary>Degree classes</summary><table><tbody>
+    <tr><td>3.50 – 4.00</td><td>First Class</td></tr><tr><td>3.00 – 3.49</td><td>Second Class Upper</td></tr>
+    <tr><td>2.50 – 2.99</td><td>Second Class Lower</td></tr><tr><td>2.00 – 2.49</td><td>Third Class</td></tr>
+    <tr><td>1.00 – 1.99</td><td>Pass</td></tr><tr><td>Below 1.00</td><td>Fail</td></tr></tbody></table></details>
+</section>
+</aside>
+</div>
+<p class="note">SGPA = Σ(grade point × credits) ÷ semester credits. CGPA = all grade points ÷ all credits. For a resit, keep the failed attempt and add the new one in the semester you resat. Entries are saved only in this browser.</p>
+<p class="note"><strong>© 2026 <a class="en" href="https://website-two-vert-26.vercel.app/" target="_blank" rel="noopener noreferrer">EdgeNova Solutions</a>.</strong> Not affiliated with or endorsed by USTED or UEW. Your university transcript is the final record.</p>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
