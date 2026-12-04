@@ -183,3 +183,43 @@ let logo = null;
   };
   img.src = sources[0];
 })(['logo.png', 'https://website-two-vert-26.vercel.app/images/logo.png']);
+
+// Hide / show sections
+const hidden = read('gt-hidden') || {};
+document.querySelectorAll('.panel, .stats').forEach((sec, i) => {
+  const h2 = sec.querySelector('h2');
+  const name = i === 0 ? 'Summary' : sec.querySelector('#semTitle') ? 'Courses' : h2.textContent;
+  const key = ['summary', 'courses', 'progress', 'scale', 'transcript'][i];
+  const box = document.createElement('div'); box.className = 'fold';
+  const bar = document.createElement('div'); bar.className = 'foldbar';
+  const label = document.createElement('span'); label.textContent = name;
+  const btn = document.createElement('button'); btn.type = 'button';
+  sec.before(box); bar.append(label, btn); box.append(bar, sec);
+  const apply = () => { sec.hidden = !!hidden[key]; label.style.visibility = hidden[key] ? 'visible' : 'hidden'; btn.textContent = hidden[key] ? 'Show' : 'Hide'; btn.setAttribute('aria-expanded', !hidden[key]); btn.setAttribute('aria-label', `${btn.textContent} ${key} section`); };
+  btn.onclick = () => { hidden[key] = !hidden[key]; apply(); try { localStorage.setItem('gt-hidden', JSON.stringify(hidden)); } catch {} };
+  apply();
+});
+
+// Phone dock and swipeable semester tabs
+const syncDock = () => {
+  $('dsgpa').textContent = $('sgpa').textContent;
+  $('dcgpa').textContent = $('cgpa').textContent;
+  $('dadd').disabled = $('add').disabled;
+  $('dnext').disabled = $('next').disabled;
+};
+const showTab = () => {
+  const t = $('tabs'), b = t.querySelector('[aria-current=true]');
+  if (b) t.scrollLeft = b.offsetLeft - t.offsetLeft - (t.clientWidth - b.offsetWidth) / 2;
+};
+const baseUpdate = update;
+update = function () { const x = $('tabs').scrollLeft; baseUpdate(); $('tabs').scrollLeft = x; syncDock(); };
+const baseGo = go;
+go = function (i) { baseGo(i); showTab(); };
+function openCourses() { const p = $('add').closest('.panel'); if (p.hidden) p.previousElementSibling.querySelector('button').click(); }
+$('dadd').onclick = () => {
+  openCourses(); $('add').click();
+  const last = $('rows').lastElementChild.querySelector('input');
+  last.focus({ preventScroll: true }); last.scrollIntoView({ block: 'center' });
+};
+$('dnext').onclick = () => { openCourses(); $('next').click(); $('semTitle').scrollIntoView({ block: 'center' }); };
+update(); showTab();

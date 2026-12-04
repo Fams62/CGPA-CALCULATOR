@@ -99,3 +99,39 @@ details{margin-top:8px}summary{cursor:pointer;font-size:.8rem;font-weight:600;co
 .empty{grid-column:1/-1;align-self:center;text-align:center;color:var(--muted);font-size:.8rem}
 
 .logo{height:40px;width:auto;max-width:120px;object-fit:contain;border-radius:8px}
+
+.fold{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.foldbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.75rem;font-weight:700;color:var(--muted);padding:0 4px}
+.foldbar button{padding:4px 12px;font-size:.72rem;border-radius:99px}
+[hidden]{display:none!important}
+
+/* Phone layout */
+.dock{display:none}
+@media (max-width:640px){
+body{background-attachment:scroll}
+.wrap{gap:12px;padding-top:12px;padding-bottom:104px}
+.top{gap:8px}.brand{font-size:.95rem;min-width:0}.top button{padding:8px 12px;font-size:.78rem;white-space:nowrap}
+.hero{padding:18px;border-radius:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.intro{display:contents}.kicker{grid-column:1/-1;margin:0!important;font-size:.65rem}
+h1{font-size:1.55rem;margin:0}.intro>p:not(.kicker){display:none}
+.ring{width:118px;grid-column:2;grid-row:2;margin:0}.ring>div{width:100px;padding:4px}.ring strong{font-size:1.75rem}.ring span{font-size:.6rem;line-height:1.2}.ring small{font-size:.65rem}
+.unis{grid-column:1/-1;margin:0;display:grid;grid-template-columns:1fr 1fr}.unis button{min-height:44px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0}
+.stats div{padding:8px 4px;text-align:center;border-radius:14px}.stats div::after{display:none}.stats small{font-size:.58rem;line-height:1.2;min-height:2.4em}.stats b{font-size:1.1rem}
+.tabs{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.tabs button{flex:0 0 76px;scroll-snap-align:center;min-height:50px}
+.panel{padding:14px;border-radius:18px}.phead h2{font-size:1.02rem}.phead span{font-size:.75rem}
+input,select{font-size:16px;min-height:46px}
+.row:not(.head){grid-template-columns:repeat(2,minmax(0,1fr)) 46px;background:color-mix(in srgb,var(--accent) 5%,var(--card));border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px}
+.row .del{min-height:46px}
+.row input.cr{padding-right:6px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{min-height:46px}.actions #add,.actions #next{display:none}.danger{margin:0}
+.foldbar button{min-height:36px;padding-inline:18px}
+.who button{min-height:48px}
+.dock{display:grid;grid-template-columns:auto auto 1fr 1fr;gap:10px;align-items:center;position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 24px -14px #0006;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.dock small{display:block;font-size:.6rem;color:var(--muted);font-weight:700}.dock b{font:700 1.2rem 'Space Grotesk',sans-serif;color:var(--accent)}
+.dock button{min-height:48px;padding-inline:8px}
+}
+
+button{-webkit-tap-highlight-color:transparent}
+@media (max-width:640px){.fold{gap:4px}.foldbar button{min-height:30px;padding:3px 14px}}
+@media (max-width:360px){h1{font-size:1.2rem}.ring{width:104px}.ring>div{width:88px}.ring strong{font-size:1.5rem}.ring span{font-size:.52rem}}

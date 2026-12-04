@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EdgeNova GradeTrack</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -71,6 +71,12 @@
   </div>
   <p id="msg" role="status"></p>
 </section>
+<div class="dock">
+  <div><small>SGPA</small><b id="dsgpa">0.00</b></div>
+  <div><small>CGPA</small><b id="dcgpa">0.00</b></div>
+  <button type="button" id="dadd">+ Course</button>
+  <button type="button" id="dnext" class="primary">Next →</button>
+</div>
 <p class="note">SGPA = Σ(grade point × credits) ÷ semester credits. CGPA = all grade points ÷ all credits. For a resit, keep the failed attempt and add the new one in the semester you resat. Entries are saved only in this browser.</p>
 <p class="note"><strong>© 2026 <a class="en" href="https://website-two-vert-26.vercel.app/" target="_blank" rel="noopener noreferrer">EdgeNova Solutions</a>.</strong> Not affiliated with or endorsed by USTED or UEW. Your university transcript is the final record.</p>
 </div>
