@@ -61,9 +61,20 @@
 </section>
 </aside>
 </div>
+<section class="panel pdf">
+  <h2>Unofficial transcript (PDF)</h2>
+  <p>Enter your details, download the PDF, then print it from your device.</p>
+  <div class="who">
+    <label>Full name<input id="sname" maxlength="60" autocomplete="name"></label>
+    <label>Index number<input id="sindex" maxlength="30"></label>
+    <button type="button" id="pdf" class="primary">Download PDF</button>
+  </div>
+  <p id="msg" role="status"></p>
+</section>
 <p class="note">SGPA = Σ(grade point × credits) ÷ semester credits. CGPA = all grade points ÷ all credits. For a resit, keep the failed attempt and add the new one in the semester you resat. Entries are saved only in this browser.</p>
 <p class="note"><strong>© 2026 <a class="en" href="https://website-two-vert-26.vercel.app/" target="_blank" rel="noopener noreferrer">EdgeNova Solutions</a>.</strong> Not affiliated with or endorsed by USTED or UEW. Your university transcript is the final record.</p>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

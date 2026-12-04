@@ -90,3 +90,12 @@ details{margin-top:8px}summary{cursor:pointer;font-size:.8rem;font-weight:600;co
 @media (max-width:640px){.hero{padding:20px}.tabs{padding:5px}}
 
 .en{color:inherit;text-decoration:underline;text-underline-offset:3px}.en:hover{color:#d89a0b}
+
+.pdf p{margin:0 0 10px;color:var(--muted);font-size:.85rem}#msg:empty{display:none}#msg{margin:10px 0 0}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.who label{font-size:.75rem;font-weight:700;color:var(--muted);display:grid;gap:4px}
+@media (max-width:640px){.who{grid-template-columns:minmax(0,1fr)}}
+
+.empty{grid-column:1/-1;align-self:center;text-align:center;color:var(--muted);font-size:.8rem}
+
+.logo{height:40px;width:auto;max-width:120px;object-fit:contain;border-radius:8px}
